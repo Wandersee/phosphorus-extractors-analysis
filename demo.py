@@ -28,6 +28,8 @@ def summarize(rows):
                     or float(row["p_level_percent"]) != LEVELS[level]
                     or dose != LEVELS[level] * (770 if soil == "V" else 370) / 100):
                 raise ValueError("unexpected design or duplicate sample")
+            if sample != f"{SOILS.index(soil) + 1}{level}{rep}":
+                raise ValueError("sample_code does not match soil, level and replicate")
             ids.add(sample)
             for method, field in METHODS.items():
                 value = float(row[field])
@@ -57,7 +59,7 @@ def plot(stats, path):
             ax.errorbar(x, y, yerr=sd, label=method, marker=marker, ls=style,
                         color=gray, ms=4, lw=1.3, capsize=2, mfc="white")
         ax.set_title(soil, loc="left", weight="bold", fontsize=11)
-        ax.set_xticks([0, 200, 400, 600, 770] if soil == "V" else [0, 100, 200, 300, 370])
+        ax.set_xticks(sorted({r[2] for r in stats if r[0] == soil}))
 
         ax.grid(axis="y", color=".9")
         ax.spines[["top", "right"]].set_visible(False)

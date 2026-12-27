@@ -22,6 +22,8 @@ python -m unittest -v test_demo
 
 The demo reads only `data/sample/synthetic_phosphorus_experiment.csv`. It checks 144 sample IDs, the six soil-specific dose series, four replicates per level and finite, nonnegative extraction values. Soil V spans 0–770 mg/dm³. The other soils span 0–370 mg/dm³. All panels share the same vertical scale.
 
+The bundled [generator](scripts/create_synthetic_demo_dataset.py) uses seed 42. Each sample code concatenates the soil ID (1–6), dose level code (0–5) and replicate (1–4). The demo checks this mapping and the tests independently recalculate all 144 means and sample standard deviations. The horizontal ticks show the actual doses. Six lower error bars extend below zero because the sample standard deviation exceeds the mean. All measurements are nonnegative.
+
 Each run replaces two generated files in the ignored `demo-output/` directory.
 
 - `synthetic_summary.csv` contains 144 soil × dose × method combinations, each summarized from four observations.
